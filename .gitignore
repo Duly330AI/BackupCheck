@@ -1,0 +1,32 @@
+# Local development
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+
+# Build output and local delivery artifacts
+/build/
+/dist/
+/archive/
+/release/
+/releases/
+/test_evidence/
+/BackupCheck/
+/_internal/
+*.exe
+*.dll
+*.pyd
+*.pdb
+*.zip
+*.zip.sha256
+*.wsb
+*.spec
+!/BackupCheck.spec

@@ -1,0 +1,4 @@
+# M1-Testdaten sind Byte-fest. Git darf keine Zeilenenden umwandeln.
+tests/fixtures/basic/Quelle/** -text
+tests/fixtures/basic/Backup/** -text
+tests/fixtures/basic/EXPECTED_RESULTS.csv -text

@@ -1,0 +1,86 @@
+{
+  "project": "BC-001 BackupCheck",
+  "fixture": "basic",
+  "version": "1.0",
+  "encoding": "UTF-8 where applicable",
+  "note": "Expected results are specified; no comparison engine exists in M1.",
+  "expected_counts": {
+    "Identisch": 3,
+    "Fehlt im Backup": 1,
+    "Inhalt unterschiedlich": 2,
+    "Nur im Backup vorhanden": 1,
+    "Prüffehler": 0
+  },
+  "cases": [
+    {
+      "relative_path": "andere_groesse_anderer_inhalt.txt",
+      "expected_status": "Inhalt unterschiedlich",
+      "source_exists": true,
+      "backup_exists": true,
+      "source_bytes": 43,
+      "backup_bytes": 5,
+      "source_sha256": "978cfdeb720250b57c79b33b59df3f0159cdc57a611a53a743060344417af48e",
+      "backup_sha256": "59a2764b0bab0ffb93750269eeb138a2023829ae0336be760a16e4a0b5f651f6"
+    },
+    {
+      "relative_path": "fehlt_im_backup.txt",
+      "expected_status": "Fehlt im Backup",
+      "source_exists": true,
+      "backup_exists": false,
+      "source_bytes": 41,
+      "backup_bytes": null,
+      "source_sha256": "3369993e9d2dc7ea5f9265d1654d55cbc1e6cc9332b1f92190a7a7508d0e5916",
+      "backup_sha256": null
+    },
+    {
+      "relative_path": "gleiche_groesse_anderer_inhalt.txt",
+      "expected_status": "Inhalt unterschiedlich",
+      "source_exists": true,
+      "backup_exists": true,
+      "source_bytes": 5,
+      "backup_bytes": 5,
+      "source_sha256": "4677942dfa3e74b5dea7484661a2485bb73ba422eb72d311fdb39372c019c615",
+      "backup_sha256": "0bc4ed515ae40a64321fceadbbecceee6ea5baf3b6cf3f566f058cfce518aecc"
+    },
+    {
+      "relative_path": "identisch.txt",
+      "expected_status": "Identisch",
+      "source_exists": true,
+      "backup_exists": true,
+      "source_bytes": 36,
+      "backup_bytes": 36,
+      "source_sha256": "c3641443bf78a215bfd9fd1d4b39a79fb2e2fd76370c6fe491a99541c4431b97",
+      "backup_sha256": "c3641443bf78a215bfd9fd1d4b39a79fb2e2fd76370c6fe491a99541c4431b97"
+    },
+    {
+      "relative_path": "nur_im_backup.txt",
+      "expected_status": "Nur im Backup vorhanden",
+      "source_exists": false,
+      "backup_exists": true,
+      "source_bytes": null,
+      "backup_bytes": 37,
+      "source_sha256": null,
+      "backup_sha256": "dcf156ba0ef83ed57609ea3adb8ecd94d39fb7dd0ff60cd4f65dc899d2b98f97"
+    },
+    {
+      "relative_path": "Unterordner/identisch_unterordner.txt",
+      "expected_status": "Identisch",
+      "source_exists": true,
+      "backup_exists": true,
+      "source_bytes": 34,
+      "backup_bytes": 34,
+      "source_sha256": "08fac5f408d9af1b3a68f06da73cf055f0687d51c5a74aeec19f91ffd5393a2f",
+      "backup_sha256": "08fac5f408d9af1b3a68f06da73cf055f0687d51c5a74aeec19f91ffd5393a2f"
+    },
+    {
+      "relative_path": "Unterordner/Tief/identisch_binaer.bin",
+      "expected_status": "Identisch",
+      "source_exists": true,
+      "backup_exists": true,
+      "source_bytes": 8,
+      "backup_bytes": 8,
+      "source_sha256": "12b79fafb5385a3d9ff0b1c5551e7c94c553d1eef16c56fd7e2034f51a566a8d",
+      "backup_sha256": "12b79fafb5385a3d9ff0b1c5551e7c94c553d1eef16c56fd7e2034f51a566a8d"
+    }
+  ]
+}
